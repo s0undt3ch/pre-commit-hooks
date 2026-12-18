@@ -2,9 +2,9 @@ minimum_pre_commit_version: 3.0.0
 repos:
   - repo: local
     hooks:
-      - id: jactionlint
-        name: Lint GitHub Actions workflow files (jactionlint)
-        entry: hooks/run-tool.sh jactionlint
+      - id: arbitre
+        name: Lint GitHub Actions workflow files (arbitre)
+        entry: hooks/run-tool.sh arbitre
         language: script
         types: [yaml]
         files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)

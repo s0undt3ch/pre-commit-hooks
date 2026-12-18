@@ -32,7 +32,7 @@ Read README.md for what this repo is and how the hooks work.
 
 ## Workflows and pins
 
-- This repo lints its own workflows with jactionlint's default profile. Each
+- This repo lints its own workflows with arbitre's default profile. Each
   workflow sets `permissions:` at the top level, read-only or `{}`. A job that
   needs write access gets it in its own `permissions:`. Each workflow also sets
   a `concurrency` group and `timeout-minutes` on every job. Each

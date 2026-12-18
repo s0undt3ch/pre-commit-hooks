@@ -28,6 +28,8 @@ tool in `mise.toml` and the hook, CI, and local dev all move together.
 | `actionlint` | `actionlint` | Lint GitHub Actions workflow files |
 | `jactionlint` | `jactionlint` | Lint workflows, composite actions and `dependabot.yml` (correctness + security) |
 | `jactionlint-fix` | `jactionlint` | Apply jactionlint's safe fixes in place, then lint |
+| `arbitre` | `arbitre` | jactionlint v3: lint workflows, composite actions and `dependabot.yml` |
+| `arbitre-fix` | `arbitre` | Apply arbitre's safe fixes in place, then lint |
 | `shellcheck` | `shellcheck` | Static analysis for shell scripts |
 | `shfmt` | `shfmt` | Format shell scripts (write in place) |
 | `gitleaks` | `gitleaks` | Scan staged changes for secrets |
@@ -163,6 +165,14 @@ gentler one with `args: [--profile=correctness]`, or set `profile:` in
       - id: jactionlint
         args: [--profile=correctness]
 ```
+
+### arbitre (jactionlint v3)
+
+jactionlint v3 is now [arbitre](https://arbitre.jdx.dev/v3-migration). The
+`arbitre` and `arbitre-fix` hooks take the same options as the jactionlint
+hooks. Install it with `mise use github:jdx/arbitre`. The config file is
+`.github/arbitre.yaml`. v3 publishes no pre-commit hooks of its own, so use
+these. The `jactionlint` hooks stay for consumers still on v2.
 
 ## 6. sqlfluff and sqruff (and the "no `additional_dependencies`" rule)
 

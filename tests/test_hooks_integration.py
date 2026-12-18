@@ -49,6 +49,22 @@ def test_jactionlint_fix_applies_safe_fix(tmp_path: Path) -> None:
     assert workflow.read_text() == clean
 
 
+@pytest.mark.skip_if_binaries_missing("arbitre")
+def test_arbitre_passes_on_clean_workflow() -> None:
+    result = run_tool("arbitre", str(_FILES / "clean_workflow.yml"))
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.skip_if_binaries_missing("arbitre")
+def test_arbitre_fix_applies_safe_fix(tmp_path: Path) -> None:
+    clean = (_FILES / "clean_workflow.yml").read_text()
+    workflow = tmp_path / "workflow.yml"
+    workflow.write_text(clean.replace('echo "hello"', 'echo "hello\u200b"'))
+    result = run_tool("arbitre", "--fix", str(workflow))
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert workflow.read_text() == clean
+
+
 @pytest.mark.skip_if_binaries_missing("shellcheck")
 def test_shellcheck_passes_on_clean_script() -> None:
     result = run_tool("shellcheck", str(_FILES / "clean.sh"))

@@ -30,6 +30,24 @@
   files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
   minimum_pre_commit_version: 3.0.0
 
+- id: arbitre
+  name: Lint GitHub Actions workflow files (arbitre)
+  description: Runs system-installed arbitre (jactionlint v3) to lint GitHub Actions workflows, composite actions and dependabot.yml
+  entry: hooks/run-tool.sh arbitre
+  language: script
+  types: [yaml]
+  files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
+  minimum_pre_commit_version: 3.0.0
+
+- id: arbitre-fix
+  name: Fix GitHub Actions workflow files (arbitre)
+  description: Runs system-installed arbitre --fix to apply its safe fixes in place, then lints what is left. Add args [--fix=unsafe] for the behaviour-changing fixes too
+  entry: hooks/run-tool.sh arbitre --fix
+  language: script
+  types: [yaml]
+  files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
+  minimum_pre_commit_version: 3.0.0
+
 - id: shellcheck
   name: ShellCheck
   description: Static analysis tool for shell scripts

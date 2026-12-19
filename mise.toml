@@ -4,7 +4,7 @@ uv = "0.13.16"
 prek = "0.6.1"
 # These back the pre-commit hooks (run the PATH binary, not Docker / source).
 actionlint = "1.7.12"
-jactionlint = { version = "v2.7.2", workflow = "release.yaml" }
+jactionlint = { version = "v3.1.0", workflow = "release.yaml" }
 # arbitre is not in mise's registry yet, so it needs the github backend.
 "github:jdx/arbitre" = "v3.0.0"
 shellcheck = "0.12.0"

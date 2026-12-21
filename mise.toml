@@ -1,27 +1,27 @@
 [tools]
 python = "3.15.3"
-uv = "0.13.16"
-prek = "0.6.1"
+uv = "0.14.0"
+prek = "0.6.2"
 # These back the pre-commit hooks (run the PATH binary, not Docker / source).
 actionlint = "1.7.12"
 jactionlint = { version = "v2.7.2", workflow = "release.yaml" }
 # arbitre is not in mise's registry yet, so it needs the github backend.
-"github:jdx/arbitre" = "v3.0.0"
+"github:jdx/arbitre" = "v3.1.0"
 shellcheck = "0.12.0"
 shfmt = "3.15.0"
 gitleaks = "8.30.1"
 # gh resolves Action SHAs for the pin-github-actions hook.
-gh = "2.107.0"
-ruff = "0.17.7"
+gh = "2.108.0"
+ruff = "0.17.8"
 typos = "1.53.0"
-rumdl = "v0.4.2"
+rumdl = "v0.4.3"
 yamlfmt = "0.21.0"
 taplo = "0.10.0"
 # sqruff is not in mise's short-name registry, so it needs the aqua backend.
-"aqua:quarylabs/sqruff" = "0.44.0"
+"aqua:quarylabs/sqruff" = "0.45.0"
 biome = "2.6.9"
 # adrs is in neither mise's registry nor aqua's, so it needs the github backend.
-"github:joshrotenberg/adrs" = "v0.13.1"
+"github:joshrotenberg/adrs" = "v0.15.0"
 # NOTE: sqlfluff/codespell/mypy/yamllint are NOT here — they're pure-Python tools in the uv dev group
 # (see pyproject.toml), installed only for the hook integration tests.
 

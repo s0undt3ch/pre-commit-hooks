@@ -32,6 +32,13 @@
       matchManagers: ["mise"],
       groupName: "mise tools",
     },
+    {
+      // jactionlint v3 is the arbitre rename and ships no jactionlint binary,
+      // so the jactionlint hooks stay on v2. arbitre is pinned on its own.
+      matchManagers: ["mise"],
+      matchPackageNames: ["jactionlint"],
+      allowedVersions: "<3",
+    },
   ],
 }
 
